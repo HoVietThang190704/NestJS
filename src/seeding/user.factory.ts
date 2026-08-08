@@ -11,5 +11,6 @@ export const UserFactory = setSeederFactory(User, (faker: Faker) => {
     lastName: user.lastName,
   });
   user.avatarUrl = faker.image.avatar();
+  user.password = faker.internet.password({ length: 10 });
   return user;
 });

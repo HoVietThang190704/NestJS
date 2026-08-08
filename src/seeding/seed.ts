@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import dbConfig from '../config/db.config';
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { runSeeders, SeederOptions } from 'typeorm-extension';
