@@ -26,8 +26,16 @@ export class UserService {
     return `This action returns all user`;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async findOne(id: number) {
+    return this.UserRepo.findOne({
+      where: { id },
+      select: {
+        firstName: true,
+        lastName: true,
+        email: true,
+        avatarUrl: true,
+      },
+    });
   }
 
   update(id: number, updateUserDto: UpdateUserDto) {
