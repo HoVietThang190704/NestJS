@@ -14,32 +14,32 @@ import * as bcrypt from 'bcryptjs';
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column()
-  firstName: string;
+  firstName!: string;
 
   @Column()
-  lastName: string;
+  lastName!: string;
 
   @Column()
-  email: string;
+  email!: string;
 
   @Column({ nullable: true })
-  avatarUrl: string;
+  avatarUrl!: string;
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt!: Date;
 
   @Column({ nullable: true })
-  password: string;
+  password!: string;
 
   @OneToMany(() => Property, (property) => property.user)
-  properties: Property[];
+  properties!: Property[];
 
   @ManyToMany(() => Property, (property) => property.likedBy)
   @JoinTable({ name: 'user_liked_properties' })
-  likedProperties: Property[];
+  likedProperties!: Property[];
 
   @BeforeInsert()
   async hashPassword() {

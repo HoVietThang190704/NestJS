@@ -10,30 +10,30 @@ import { Property } from './property.entity';
 @Entity()
 export class PropertyFeature {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column()
-  bedroom: number;
+  bedroom!: number;
 
   @Column()
-  bathroom: number;
+  bathroom!: number;
 
   @Column()
-  parkingSpots: number;
+  parkingSpots!: number;
 
   @Column()
-  area: number;
+  area!: number;
 
   @Column()
-  hasBalcony: boolean;
+  hasBalcony!: boolean;
 
   @Column()
-  hasGardenYard: boolean;
+  hasGardenYard!: boolean;
 
   @Column()
-  hasSwimmingPool: boolean;
+  hasSwimmingPool!: boolean;
 
   @OneToOne(() => Property, (property) => property.propertyFeature)
   @JoinColumn()
-  property: Property;
+  property!: Property;
 }

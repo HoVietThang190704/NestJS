@@ -18,7 +18,8 @@ import dbConfigProduction from './config/db.config.production';
     }),
     PropertyModule,
     TypeOrmModule.forRootAsync({
-      useFactory: process.env.NODE_ENV === 'production' ? dbConfigProduction : dbConfig,
+      useFactory:
+        process.env.NODE_ENV === 'production' ? dbConfigProduction : dbConfig,
     }),
     UserModule,
     AuthModule,

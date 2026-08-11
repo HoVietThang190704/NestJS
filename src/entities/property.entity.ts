@@ -14,31 +14,31 @@ import { PropertyType } from './propertyType.entity';
 @Entity()
 export class Property {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column()
-  name: string;
+  name!: string;
 
   @Column()
-  description: string;
+  description!: string;
 
   @Column({ default: 0 })
-  price: number;
+  price!: number;
 
   @OneToOne(
     () => PropertyFeature,
     (propertyFeature) => propertyFeature.property,
     { cascade: true },
   )
-  propertyFeature: PropertyFeature;
+  propertyFeature!: PropertyFeature;
 
   @ManyToOne(() => User, (user) => user.properties)
   @JoinColumn({ name: 'ownerId' })
-  user: User;
+  user!: User;
 
   @ManyToMany(() => User, (user) => user.likedProperties)
-  likedBy: User[];
+  likedBy!: User[];
 
   @ManyToOne(() => PropertyType)
-  type: PropertyType;
+  type!: PropertyType;
 }
