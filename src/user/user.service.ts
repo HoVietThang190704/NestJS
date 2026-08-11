@@ -9,6 +9,13 @@ import { Injectable } from '@nestjs/common';
 export class UserService {
   constructor(@InjectRepository(User) private UserRepo: Repository<User>) {}
 
+  async updateHashedRefreshToken(
+    userId: number,
+    hashedRefreshToken: string | null,
+  ) {
+    return await this.UserRepo.update({ id: userId }, { hashedRefreshToken });
+  }
+
   async create(createUserDto: CreateUserDto) {
     const user = await this.UserRepo.create(createUserDto);
     return await this.UserRepo.save(user);
@@ -34,6 +41,7 @@ export class UserService {
         lastName: true,
         email: true,
         avatarUrl: true,
+        hashedRefreshToken: true,
       },
     });
   }

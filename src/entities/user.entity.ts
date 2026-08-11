@@ -34,6 +34,9 @@ export class User {
   @Column({ nullable: true })
   password!: string;
 
+  @Column({ type: 'varchar', nullable: true })
+  hashedRefreshToken!: string | null;
+
   @OneToMany(() => Property, (property) => property.user)
   properties!: Property[];
 
