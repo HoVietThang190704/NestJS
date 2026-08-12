@@ -37,11 +37,13 @@ export class UserService {
     return this.UserRepo.findOne({
       where: { id },
       select: {
+        id: true,
         firstName: true,
         lastName: true,
         email: true,
         avatarUrl: true,
         hashedRefreshToken: true,
+        role: true,
       },
     });
   }

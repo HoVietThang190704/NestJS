@@ -10,6 +10,7 @@ import {
 } from 'typeorm';
 import { Property } from './property.entity';
 import * as bcrypt from 'bcryptjs';
+import { Role } from 'src/auth/enums/role.enum';
 
 @Entity()
 export class User {
@@ -33,6 +34,9 @@ export class User {
 
   @Column({ nullable: true })
   password!: string;
+
+  @Column({ type: 'enum', enum: Role, default: Role.USER })
+  role!: Role;
 
   @Column({ type: 'varchar', nullable: true })
   hashedRefreshToken!: string | null;
