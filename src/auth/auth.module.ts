@@ -14,6 +14,8 @@ import { RefreshJwtStrategy } from './strategise/refresh.strategy';
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './guards/roles/roles.guard';
 import { JwtAuthGuard } from './guards/jwt-auth/jwt-auth.guard';
+import googleOauthConfig from './config/google-oauth.config';
+import { GoogleStrategy } from './strategise/google.strategy';
 
 @Module({
   imports: [
@@ -21,6 +23,7 @@ import { JwtAuthGuard } from './guards/jwt-auth/jwt-auth.guard';
     JwtModule.registerAsync(jwtConfig.asProvider()),
     ConfigModule.forFeature(jwtConfig),
     ConfigModule.forFeature(refreshJwtConfig),
+    ConfigModule.forFeature(googleOauthConfig),
   ],
   controllers: [AuthController],
   providers: [
@@ -29,6 +32,7 @@ import { JwtAuthGuard } from './guards/jwt-auth/jwt-auth.guard';
     LocalStrategy,
     JwtStrategy,
     RefreshJwtStrategy,
+    GoogleStrategy,
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
